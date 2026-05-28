@@ -178,7 +178,7 @@ This document provides a comprehensive list of all features, their descriptions,
 **How to Use:**
 > Swaps the positions of two or more selected shapes. If more than two are selected, they rotate positions sequentially.
 > **Right-Click Options:**
-> * Set the **Rotation Anchor** (e.g., Top Left, Center, Bottom Right) to determine which point of the shape stays consistent during the swap.
+> * Set the **Rotation Anchor** (e.g., Top Left, Center, Bottom Right) to determine which point of the shape stays consistent during the swap. The chosen anchor is saved as the new default behavior for the main button.
 
 ---
 
@@ -246,6 +246,12 @@ This document provides a comprehensive list of all features, their descriptions,
 **Description/Use Case:** Brings the selected shape to the absolute front layer.
 
 **How to Use:** Select required shapes and execute the feature.
+
+### Color Overlay
+**Description/Use Case:** Combines two shapes into a single colored overlay geometry based on their intersection.
+
+**How to Use:**
+> Select exactly two shapes. The bottom shape keeps its original color where it does not overlap, but takes the color of the top shape where they overlap. The resulting pieces are automatically grouped together.
 
 ### Create Motion Path
 **Description/Use Case:** Generates an automatic animation. The first selected shape will move precisely to the X/Y coordinates of the second selected shape.
@@ -814,6 +820,14 @@ This document provides a comprehensive list of all features, their descriptions,
 **Description/Use Case:** Flips the selected shapes vertically.
 
 **How to Use:** Select required shapes and execute the feature.
+
+### Glass Hide
+**Description/Use Case:** Creates semi-transparent overlays to obscure content or add frosted glass effects.
+
+**How to Use:**
+> Overlays the selected shapes with a semi-transparent "glass" rectangle to obscure sensitive or irrelevant content during a presentation.
+> **Right-Click Options:**
+> * Choose between **Single Bounding Box** (covers the entire selection with one large glass panel) or **Individual Shapes** (creates an exact-sized glass overlay for each selected shape).
 
 ### Illustrative Sticker
 **Description/Use Case:** Inserts a text bracketed by two solid lines (configurable color, font, size).
