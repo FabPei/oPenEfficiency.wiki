@@ -1,6 +1,14 @@
-# oPenEfficiency Features
+# openEfficiency feature reference
 
-This document provides a comprehensive list of all features, their descriptions, use cases, and how to use them.
+This is the detailed command reference associated with the public PowerPoint source. The latest published release and the source branch can differ. Command names, availability, selection handling and options depend on the installed build; this reference is not a test report or a promise of features in every release.
+
+Start with [Installation](https://github.com/FabPei/oPenEfficiency/wiki/Installation), [Usage](https://github.com/FabPei/oPenEfficiency/wiki/Usage) and [Configuration](https://github.com/FabPei/oPenEfficiency/wiki/Configuration). For actual downloads and version-specific notes, use [Releases](https://github.com/FabPei/oPenEfficiency/releases).
+
+## Browse by task
+
+[Alignment](#alignment) · [Charts](#charts) · [Shapes](#shapes) · [Tables](#tables) · [Text](#text) · [Utilities](#utilities) · [Visuals](#visuals)
+
+Existing detailed entries are retained below. Use the tooltips and options in your installed version when behavior differs.
 
 ## Alignment
 
@@ -769,7 +777,7 @@ This document provides a comprehensive list of all features, their descriptions,
 **Description/Use Case:** Updates all Excel-linked charts in the selected slide.
 
 **How to Use:**
-> Forces a data refresh on all embedded Excel-linked charts in the presentation, pulling the latest values from their source workbooks.
+> The normal command refreshes Excel-linked charts on the selected slide. An all-slides operation is available in the public implementation; use it only when exposed by your installed version and review its confirmation before updating a presentation.
 
 ---
 

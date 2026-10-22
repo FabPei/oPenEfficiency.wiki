@@ -1,28 +1,32 @@
-# Installation
+# Installation and troubleshooting
 
-To get started with oPenEfficiency, you'll need a Windows environment with PowerPoint installed.
+## Choose a published version
+
+Use [GitHub Releases](https://github.com/FabPei/oPenEfficiency/releases). Read the notes and use the assets belonging to that release, rather than mixing files from different versions. The latest release checked on 22 October 2026 is [v2026.06.04.34](https://github.com/FabPei/oPenEfficiency/releases/tag/v2026.06.04.34); it provides a legacy ClickOnce installer ZIP and a setup executable. This wiki update does not introduce a new MSI package or product release.
 
 ## Prerequisites
-- **Operating System:** Windows 10 or Windows 11
-- **Application:** Microsoft PowerPoint 2016 or later
-- **Framework:** .NET Framework 4.8
-- **Runtime:** [Visual Studio 2022 Tools for Office Runtime](https://aka.ms/vstor_100_150)
 
-## Manual Installation (Development)
+- Windows desktop PowerPoint; the project targets PowerPoint 2016 and later.
+- .NET Framework 4.8 and the [Microsoft Visual Studio Tools for Office runtime](https://aka.ms/vstor_100_150).
+- Permission to install Office add-ins on the device. Managed devices may require administrator approval.
 
-If you are a developer or want to build the add-in from source, follow these steps:
+PowerPoint for the web and macOS do not load Windows VSTO add-ins. Compatibility targets are not proof that every environment has been verified.
 
-1. **Clone the repository:**
-   Clone or download the project repository to your local machine.
+## Install the legacy ClickOnce package
 
-2. **Open the Solution:**
-   Open the `oPenEfficiency.slnx` or `oPenEfficiency.csproj` file in Visual Studio 2022.
+1. Save your presentations and close PowerPoint.
+2. Download the ZIP from the chosen release and extract the complete package to a local folder.
+3. Run the setup included with that package and follow the prompts. Retain associated deployment files; a standalone setup executable may depend on a deployment location or additional files.
+4. Reopen PowerPoint and check for the add-in's ribbon tab or sidebar.
 
-3. **Install Workloads:**
-   Ensure that the **"Office/SharePoint development"** workload is installed in your Visual Studio environment.
+Review any publisher/trust prompt before accepting. A file hosted on GitHub is not automatically signed by a trusted publisher. Follow organizational policy and do not disable Office security settings to work around a warning.
 
-4. **Build the Solution:**
-   Build the solution in **Release** configuration. This will compile the Add-in and automatically register it on your machine.
+## If the add-in does not appear
 
-5. **Restart PowerPoint:**
-   Close any running instances of PowerPoint and restart the application. You should now see the new "oPen Efficiency" ribbon tab.
+Check PowerPoint's File > Options > Add-ins, including COM Add-ins and Disabled Items. Confirm that you installed the expected version and that required runtimes are present. If Office disabled the add-in after a crash, save a reproducible example before retrying it on a copy of your presentation. Avoid repeatedly re-enabling an add-in that is still failing.
+
+For removal or updates, use the installation entry and instructions belonging to that release; do not mix development registration with a published installer. [Report a problem](https://github.com/FabPei/oPenEfficiency/issues/new/choose) with version, Office bitness and installation details, excluding confidential information.
+
+## Building from source
+
+A repository clone is not an installed add-in, and a compile alone is not a complete installation step. See [Development](https://github.com/FabPei/oPenEfficiency/wiki/Development) for prerequisites, local Visual Studio registration and manifest-signing notes.

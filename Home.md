@@ -1,22 +1,24 @@
-# Welcome to the oPenEfficiency Wiki
+# openEfficiency documentation
 
-**oPenEfficiency** is a Microsoft PowerPoint VSTO Add-in built to bridge the gap between standard PowerPoint features and the high-speed requirements of professional consulting and design workflows.
+openEfficiency is a Windows PowerPoint add-in for arranging objects, formatting tables, working with text and preparing presentations. It uses VSTO and .NET Framework 4.8 and is maintained as a personal open-source project.
 
-## Overview
-As a personal collection of tools, it focuses on eliminating the repetitive, manual "pixel-pushing" that consumes valuable time during presentation building. Whether it's ensuring 20 shapes are perfectly aligned to a specific anchor, transforming messy text into structured tables, or maintaining a consistent narrative flow with automated agendas, oPenEfficiency provides a "Swiss Army Knife" of automation directly within your PowerPoint ribbon.
+## Start here
 
-The toolkit is designed with a "Consultant-First" mindset, prioritizing features like:
-- **Zero-Effort Alignment:** Tools that understand context, like "Align to First" and "Move Until Collision."
-- **Smart Data Visuals:** Lightweight, editable vector components like Harvey Balls and Star Ratings that feel native to PowerPoint.
-- **Table Mastery:** Solving the long-standing frustration of PowerPoint tables with specialized formatting and structural manipulation tools.
-- **Workflow Automation:** One-click solutions for agenda generation, style auditing, and branding anonymization.
+- [Installation and troubleshooting](https://github.com/FabPei/oPenEfficiency/wiki/Installation)
+- [Everyday use and selection](https://github.com/FabPei/oPenEfficiency/wiki/Usage)
+- [Settings and optional services](https://github.com/FabPei/oPenEfficiency/wiki/Configuration)
+- [Feature reference](https://github.com/FabPei/oPenEfficiency/wiki/Features)
+- [Licensing, business use and resale](https://github.com/FabPei/oPenEfficiency/wiki/Licensing)
+- [Development and contributions](https://github.com/FabPei/oPenEfficiency/wiki/Development)
 
-## Disclaimer
-⚠ **This is a hobby project and not a commercial product.** It is provided **WITHOUT ANY WARRANTY**, express or implied. The author assumes no liability for any data loss, performance issues, or other problems caused by the use of this software. Use it at your own risk.
+## Which version does this describe?
 
-## Table of Contents
-- [Features](Features.md)
-- [Installation](Installation.md)
-- [Usage & Sidebar](Usage.md)
-- [Configuration](Configuration.md)
-- [Development](Development.md)
+The latest published release checked on **22 October 2026** is [v2026.06.04.34](https://github.com/FabPei/oPenEfficiency/releases/tag/v2026.06.04.34), published on 4 June 2026. Its assets use the legacy ClickOnce ZIP/setup format. This documentation refresh does not publish a new binary.
+
+The public source branch can contain changes that are not in that release. Match the source tag and instructions to the version you use; do not assume that every feature in the reference is present in an older installation. [Releases](https://github.com/FabPei/oPenEfficiency/releases) is the authoritative download list.
+
+## Support and license
+
+For a reproducible problem, [open an issue](https://github.com/FabPei/oPenEfficiency/issues/new/choose) with version and selection details. Remove confidential data before posting. Maintenance and response times depend on the maintainer's availability.
+
+AGPL v3 permits private/business use, modification, free redistribution and sale under its conditions. It requires appropriate source access and preservation of recipients' freedoms when software is distributed. Read [Licensing](https://github.com/FabPei/oPenEfficiency/wiki/Licensing) for details. Warranty is governed by the applicable license and law.

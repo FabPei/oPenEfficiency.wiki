@@ -1,37 +1,45 @@
-# Development Guide
+# Development
 
-oPenEfficiency is built on the .NET Framework 4.8 using Microsoft's VSTO (Visual Studio Tools for Office).
+This page describes the **public PowerPoint project** in [https://github.com/FabPei/oPenEfficiency](https://github.com/FabPei/oPenEfficiency). It is not a promise that the latest public release contains every change on the source branch.
 
-## Project Structure
+## Prerequisites and entry points
 
-```text
-oPenEfficiency/
-├── Features/           # Core feature logic (Alignment, Tables, Visuals, etc.)
-├── Models/             # Data structures and configuration models
-├── Services/           # Business logic and PowerPoint interaction layer
-├── UI/                 # WPF dialogs, sidebar panels, and custom controls
-└── Utils/              # Helper classes and Win32 hooks
+Use Windows, desktop PowerPoint, the .NET Framework 4.8 SDK/targeting pack and Visual Studio with Office/VSTO development tools. Your Visual Studio version must support the checked-out solution/project format. If it cannot open `oPenEfficiency.slnx`, open `oPenEfficiency/oPenEfficiency.csproj` in a supported environment or update the tooling.
+
+Clone the public repository and check out the branch or release tag you intend to work on:
+
+```powershell
+git clone https://github.com/FabPei/oPenEfficiency.git
+cd oPenEfficiency
 ```
 
-## Architectural Guidelines (from GEMINI.md)
+The existing technical directory and project names remain `oPenEfficiency`; the product display name is **openEfficiency**.
 
-When contributing or developing new features, strictly adhere to the following mandates:
+## Source layout
 
-### Technical Integrity & VSTO Stability
+| Path | Purpose |
+| --- | --- |
+| `oPenEfficiency/Features/` | Command implementations |
+| `oPenEfficiency/Models/` | Models and configuration |
+| `oPenEfficiency/Services/` | PowerPoint access and supporting services |
+| `oPenEfficiency/UI/` | Feature library, ribbon, dialogs and sidebar |
+| `oPenEfficiency/Utils/` | Shared helpers |
+| `oPenEfficiency/ThisAddIn.cs` | Add-in lifecycle and host integration |
 
-1. **NO GLOBBING in `.csproj`:** NEVER use wildcards like `**\*.cs` or `**\*.xaml` for UI, Models, Services, or Utils folders. Every file MUST be explicitly listed with its correct `DependentUpon` mapping. Wildcards break VSTO code-behind linking. The ONLY exception permitted is the `Features` folder.
-2. **XAML connectionId Safety:** Define all complex `ContextMenu` and `Resources` as **StaticResources** at the top of the XAML file. NEVER nest anonymous context menus inside ListBox templates.
-3. **Constructor-First Initialization:** Perform all primary UI population and child control instantiation in the **Constructor**, not the `Loaded` event. The `Loaded` event is suppressed in VSTO's `ElementHost`.
-4. **Scrolling Constraints:** Gallery views (ListBox, WrapPanel) MUST have `HorizontalScrollBarVisibility="Disabled"` to force grid wrapping in the PowerPoint TaskPane.
-5. **Office Namespace Precision:** Always use fully qualified names for Office COM types (e.g., `Microsoft.Office.Core.SmartArtNode`).
-6. **Strict XAML Setter Syntax:** ALWAYS use the explicit `<Setter Property="X" Value="Y" />` syntax. NEVER use shorthand attributes like `<Setter X="Y" />`.
+[Browse the public source](https://github.com/FabPei/oPenEfficiency/tree/main/oPenEfficiency).
 
-### Agenda Engine Compatibility Strategy
+## Local development is not release installation
 
-- **Efficient Elements (EE4P) Integration:** Use the `AgendaGenerationService` adapter pattern to serialize data for EE4P schemas and inject `EE4P_AGENDAWIZARD` tags.
-- **ThinkCellGuard:** The `AgendaService` actively scans for `THINKCELLPRESENTATIONDONOTDELETE` and `THINKCELLSHAPEDONOTDELETE` tags. Slides containing these must be skipped to prevent corruption.
+Restore the dependencies for the checked-out project and build with the required Office tooling. The current public project enables manifest signing and refers to a development key; configure your own local development certificate through Visual Studio when needed. Do not commit private keys or copy a maintainer's signing identity.
 
-### UI/UX & Theming Guidelines
+Launching/debugging the VSTO project through Visual Studio performs local deployment/registration as configured by its Office tooling. A successful compile alone does not prove that the add-in is registered, enabled or loaded. Save your work and use a separate sample presentation when debugging. Published packages are covered by [Installation](https://github.com/FabPei/oPenEfficiency/wiki/Installation).
 
-- **Theme Cohesion:** Never use `TextMutedBrush` or `TextSecondaryBrush` for standalone icon buttons or close ("X") buttons in floating windows in Light Theme. Use `TextPrimaryBrush`.
-- **Tooltip Inheritance:** WPF ToolTips natively inherit `Foreground` properties. Always ensure `ToolTip` styles explicitly set their own `Background` and `Foreground` decoupled from the button hover states.
+## Changes and verification
+
+Use existing PowerPoint access wrappers. Be careful with COM lifetime, startup/shutdown, selection and WPF task-pane/window ownership. Keep feature metadata, help and command wiring consistent with the behavior being changed.
+
+For a pull request, report the checks actually performed and any unrun Office/manual checks. Documentation-only patches need relevant link/example checks; do not claim an application build or host test from a prose review. Read [CONTRIBUTING](https://github.com/FabPei/oPenEfficiency/blob/main/CONTRIBUTING.md).
+
+## Licensing
+
+Project code uses AGPL v3. Keep third-party licenses and attribution separate and intact. Distributing a binary requires matching Corresponding Source under an allowed license method; the preferred editable source and relevant build/install scripts must be included as applicable. A different or older public tree is not a substitute for the version you distribute. [Licensing](https://github.com/FabPei/oPenEfficiency/wiki/Licensing) explains the practical conditions.
