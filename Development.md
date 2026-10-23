@@ -30,7 +30,7 @@ The existing technical directory and project names remain `oPenEfficiency`; the 
 
 ## Local development is not release installation
 
-Restore the dependencies for the checked-out project and build with the required Office tooling. The current public project enables manifest signing and refers to a development key; configure your own local development certificate through Visual Studio when needed. Do not commit private keys or copy a maintainer's signing identity.
+Restore dependencies and build with the required Office tooling. The public `eng/Build.ps1` prepares a temporary self-signed key for technically required VSTO manifest signatures and restores/removes local signing files afterward. Visual Studio development may need its own local manifest certificate. Do not commit private keys or copy a maintainer's key. All project MSI releases remain unsigned; Authenticode signing, paid certificates and company registration are not project requirements or planned release work. Manifest signatures do not establish a Windows-trusted MSI publisher.
 
 Launching/debugging the VSTO project through Visual Studio performs local deployment/registration as configured by its Office tooling. A successful compile alone does not prove that the add-in is registered, enabled or loaded. Save your work and use a separate sample presentation when debugging. Published packages are covered by [Installation](https://github.com/FabPei/oPenEfficiency/wiki/Installation).
 

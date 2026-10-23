@@ -13,7 +13,7 @@ openEfficiency is a Windows PowerPoint add-in for arranging objects, formatting 
 
 ## Which version does this describe?
 
-The latest published release checked on **22 October 2026** is [v2026.06.04.34](https://github.com/FabPei/oPenEfficiency/releases/tag/v2026.06.04.34), published on 4 June 2026. Its assets use the legacy ClickOnce ZIP/setup format. This documentation refresh does not publish a new binary.
+The current release is [openEfficiency V0.9 - 26.10.23](https://github.com/FabPei/oPenEfficiency/releases/tag/v26.10.23), a normal release with x86/x64 MSI installers and matching SHA-256 files. All MSI releases are intentionally unsigned; Authenticode signing is not planned. See [Installation](https://github.com/FabPei/oPenEfficiency/wiki/Installation) for architecture selection, checksum verification and Windows trust warnings.
 
 The public source branch can contain changes that are not in that release. Match the source tag and instructions to the version you use; do not assume that every feature in the reference is present in an older installation. [Releases](https://github.com/FabPei/oPenEfficiency/releases) is the authoritative download list.
 

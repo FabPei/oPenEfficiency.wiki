@@ -1,8 +1,8 @@
 # openEfficiency feature reference
 
-> **Source snapshot:** [reviewed source commit `464defa768ed`](https://github.com/FabPei/oPenEfficiency/tree/464defa768ed84d90c82224075faa6eadb058214).
+> **Source snapshot:** [reviewed release source commit `dd95455577b9`](https://github.com/FabPei/oPenEfficiency/tree/dd95455577b989536bc61ae02085e6b3c68cf359).
 
-> **Source reference.** This page documents the PowerPoint commands and widgets in this source checkout. The published June 2026 installer and a newer source checkout can differ; use release notes for the features in your installed version.
+> **Source reference.** This page documents the PowerPoint commands and widgets in this source checkout. Published releases and a newer source checkout can differ; match the release tag and notes to your installed version. The current MSI release is [v26.10.23](https://github.com/FabPei/oPenEfficiency/releases/tag/v26.10.23).
 
 Use the [release notes](https://github.com/FabPei/oPenEfficiency/releases) for the features available in your installed build. Find commands through Feature Explorer, Command Search or Settings; catalog-only tools may need to be added to your sidebar. The three widgets are embedded sidebar controls. Labs tools are experimental. Selection and context-menu options depend on the command.
 
